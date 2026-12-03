@@ -1,6 +1,7 @@
 // Copyright (c) Cratis. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using Scalar.AspNetCore;
 using Shop;
 using AspNetCoreArcBuilderExtensions = Microsoft.AspNetCore.Builder.ArcBuilderExtensions;
 
@@ -12,6 +13,7 @@ var builder = WebApplication.CreateBuilder(args)
     .AddCratisChronicle(options => options.EventStore = ShopEventStore.Name, configure: chronicle => chronicle.WithCamelCaseNamingPolicy());
 
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();
 builder.Services.AddSingleton<Shop.Orders.NotifyShipment.IShipmentNotices, Shop.Orders.NotifyShipment.LoggedShipmentNotices>();
 
 // Development only: gives the event log a month of history to explore. See Demo:SeedHistory in appsettings.json.
@@ -20,6 +22,11 @@ builder.Services.AddHostedService<Shop.Development.DemoCartSeeder>();
 
 var app = builder.Build();
 app.UseRouting();
+
+// OpenAPI document at /openapi/v1.json, browsable with Scalar at /scalar (same setup as Stage).
+app.MapOpenApi();
+app.MapScalarApiReference(options => options.WithDynamicBaseServerUrl());
+
 app.MapControllers();
 app.UseCratisArc();
 app.UseCratisChronicle();

@@ -21,5 +21,7 @@
     <ItemGroup>
         <PackageReference Include="Cratis" />
         <PackageReference Include="Cratis.Chronicle" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+        <PackageReference Include="Scalar.AspNetCore" />
     </ItemGroup>
 </Project>
