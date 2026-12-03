@@ -1,0 +1,50 @@
+// OPT-IN SLICE - not part of the runnable model.
+//
+// The order told as a story, built by a reducer. A reducer body is code, and neither `screenplay test` nor Stage can
+// execute code: with this file in the model, Stage marks every command, query and specification that touches these
+// events as unsupported ("Implementation requirement ... has no resolved body"), and `screenplay test` cannot fold it.
+// The model still COMPILES with it, and every language implementation under ../ has a working OrderTimeline reducer.
+//
+// To try it: copy this file to screenplay/Shop/Orders/Overview/OrderTimeline.play and add the type below to screenplay/Shared/concepts.play..
+//
+//   type TimelineEntry
+//     what String
+//     at DateTime
+//     detail String
+
+slice StateView OrderTimeline
+  description "An order told as a story. A projection maps properties; a reducer folds: each event is a function from the story so far to the next story."
+
+  readmodel OrderTimeline
+    id OrderId key
+    entries TimelineEntry[]
+
+  reducer OrderTimelineReducer => OrderTimeline
+    on OrderPlaced
+      ```csharp
+      state.Entries.Add(new("Placed", occurred, $"{@event.Lines.Sum(l => l.Quantity)} items, {@event.Total:0.00}"));
+      return state;
+      ```
+    on DiscountApplied
+      ```csharp
+      state.Entries.Add(new("Discounted", occurred, $"{@event.Percentage:0.##}% off, saving {@event.Amount:0.00}"));
+      return state;
+      ```
+    on PaymentReceived
+      ```csharp
+      state.Entries.Add(new("Paid", occurred, $"{@event.Amount:0.00}"));
+      return state;
+      ```
+    on OrderShipped
+      ```csharp
+      state.Entries.Add(new("Shipped", occurred, $"tracking {@event.TrackingNumber}"));
+      return state;
+      ```
+    on OrderRefunded
+      ```csharp
+      state.Entries.Add(new("Refunded", occurred, $"{@event.Amount:0.00} — {@event.Reason}"));
+      return state;
+      ```
+
+  query TimelineForOrder => OrderTimeline optional
+    by id OrderId
