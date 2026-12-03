@@ -11,17 +11,10 @@ using Shop.Orders.ShipOrder;
 
 namespace Shop.Development;
 
-/// <summary>One fact, and when it happened.</summary>
 public record HistoricFact(OrderId OrderId, DateTimeOffset Occurred, object Event);
 
-/// <summary>
-/// Thirty days of trading, generated deterministically so every run (and every rerun) tells the same story.
-/// Old orders have lived their whole life, recent ones are still in flight, some were abandoned, some were refunded.
-/// The facts are the real ones the slices produce — nothing here is written to a read model.
-/// </summary>
 public static class DemoHistory
 {
-    /// <summary>The order of the sample data every language shares. It is always the first order, and it lives a full life.</summary>
     public static readonly OrderId AdaOrder = new(Guid.Parse("6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"));
 
     private const int Days = 30;
@@ -43,7 +36,6 @@ public static class DemoHistory
 
     private static readonly CustomerId _ada = new(Guid.Parse("0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001"));
 
-    /// <summary>Create the whole history, oldest fact first, ending no later than <paramref name="now"/>.</summary>
     public static IReadOnlyList<HistoricFact> Create(DateTimeOffset now)
     {
         var random = new Random(2026);
@@ -113,7 +105,6 @@ public static class DemoHistory
         return new OrderLine(id, name, quantity, price);
     }
 
-    /// <summary>Move time forward by some minutes, but only if the fact would already have happened.</summary>
     private static bool Next(ref DateTimeOffset at, int minutes, TimeSpan margin, DateTimeOffset now)
     {
         var candidate = at.AddMinutes(minutes);

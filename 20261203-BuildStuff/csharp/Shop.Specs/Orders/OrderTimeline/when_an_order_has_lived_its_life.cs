@@ -5,7 +5,6 @@ using Cratis.Chronicle.Testing.EventSequences;
 
 namespace Shop.Orders.OrderTimeline.for_OrderTimeline;
 
-/// <summary>The reducer folds the whole history into a story, in the order things happened.</summary>
 public class when_an_order_has_lived_its_life : Specification
 {
     ReadModelScenario<OrderTimeline> _scenario = null!;

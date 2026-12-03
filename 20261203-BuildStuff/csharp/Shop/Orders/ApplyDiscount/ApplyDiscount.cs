@@ -5,14 +5,9 @@ using System.Globalization;
 
 namespace Shop.Orders.ApplyDiscount;
 
-/// <summary>The fact: a discount was granted. It records the decision (percentage and amount), not the rule that produced it.</summary>
 [EventType]
 public record DiscountApplied(decimal Percentage, Money Amount);
 
-/// <summary>
-/// The business rule that changes over time. Today: 10% for orders of 100 or more.
-/// Change it tomorrow and old orders keep what they were granted, because the event stored the outcome.
-/// </summary>
 public static class DiscountPolicy
 {
     public const decimal EligibleFrom = 100m;
@@ -21,7 +16,6 @@ public static class DiscountPolicy
     public static Money AmountFor(Money subtotal) => new(Math.Round(subtotal.Value * Percentage / 100m, 2, MidpointRounding.ToEven));
 }
 
-/// <summary>The intent: give this order its discount.</summary>
 [Command]
 public record ApplyDiscount(OrderId OrderId)
 {

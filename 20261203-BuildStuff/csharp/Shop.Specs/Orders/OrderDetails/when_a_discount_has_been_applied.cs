@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.OrderDetails.for_OrderReadModel;
 
-/// <summary>Scenario B (read side): the discount is reflected and the total is reduced by it.</summary>
 public class when_a_discount_has_been_applied : Specification
 {
     ReadModelScenario<OrderReadModel> _scenario = null!;

@@ -3,12 +3,6 @@
 
 namespace Shop.Orders.ShipOrder.for_ShipOrder;
 
-/// <summary>
-/// Scenario D (command side).
-/// Given an order has been paid,
-/// when the order is shipped,
-/// then an OrderShipped event is recorded.
-/// </summary>
 public class when_shipping_a_paid_order : Specification
 {
     Slice<ShipOrder> _slice = null!;

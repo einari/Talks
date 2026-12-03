@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.PlaceOrder.for_PlaceOrder;
 
-/// <summary>Validation refuses an order with nothing in it, and nothing is recorded.</summary>
 public class when_placing_an_order_without_items : Specification
 {
     Slice<PlaceOrder> _slice = null!;

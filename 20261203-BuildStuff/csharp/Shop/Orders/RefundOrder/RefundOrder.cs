@@ -3,11 +3,9 @@
 
 namespace Shop.Orders.RefundOrder;
 
-/// <summary>The fact: the money paid for an order went back to the customer.</summary>
 [EventType]
 public record OrderRefunded(Money Amount, string Reason);
 
-/// <summary>The intent: refund a paid order, once. What was paid — after any discount — is what is returned.</summary>
 [Command]
 public record RefundOrder(OrderId OrderId, string Reason)
 {
@@ -20,7 +18,6 @@ public record RefundOrder(OrderId OrderId, string Reason)
     };
 }
 
-/// <summary>A reason is required.</summary>
 public class RefundOrderValidator : CommandValidator<RefundOrder>
 {
     public RefundOrderValidator() =>

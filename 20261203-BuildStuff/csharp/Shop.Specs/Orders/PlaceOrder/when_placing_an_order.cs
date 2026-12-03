@@ -3,12 +3,6 @@
 
 namespace Shop.Orders.PlaceOrder.for_PlaceOrder;
 
-/// <summary>
-/// Scenario A (command side).
-/// Given a customer who selected two items with valid prices,
-/// when the customer places the order,
-/// then an OrderPlaced event is recorded with the order's details.
-/// </summary>
 public class when_placing_an_order : Specification
 {
     Slice<PlaceOrder> _slice = null!;

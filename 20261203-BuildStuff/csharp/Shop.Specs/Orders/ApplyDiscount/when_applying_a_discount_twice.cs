@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.ApplyDiscount.for_ApplyDiscount;
 
-/// <summary>History decides: the order already carries a discount fact, so another one is refused.</summary>
 public class when_applying_a_discount_twice : Specification
 {
     Slice<ApplyDiscount> _slice = null!;

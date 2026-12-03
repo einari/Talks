@@ -5,10 +5,6 @@ using Shop.Orders.PlaceOrder;
 
 namespace Shop.Orders.CustomerActivity.for_CustomerActivityProjection;
 
-/// <summary>
-/// The fluent projection re-keys OrderPlaced by customer: two orders by the same customer become one row,
-/// while a third customer's order stays apart.
-/// </summary>
 public class when_a_customer_places_two_orders : Specification
 {
     static readonly CustomerId _other = new(Guid.Parse("0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0002"));

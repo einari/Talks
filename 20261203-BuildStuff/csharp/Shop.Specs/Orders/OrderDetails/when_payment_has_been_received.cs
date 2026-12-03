@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.OrderDetails.for_OrderReadModel;
 
-/// <summary>Scenario C (read side): the payment is reflected and the order becomes Paid.</summary>
 public class when_payment_has_been_received : Specification
 {
     ReadModelScenario<OrderReadModel> _scenario = null!;

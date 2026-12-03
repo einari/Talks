@@ -8,7 +8,6 @@ using Shop.Orders.PlaceOrder;
 
 namespace Shop.Orders.NotifyShipment.for_ShipmentNotice;
 
-/// <summary>When OrderShipped is recorded, the customer is told once — and a redelivery does not tell them again.</summary>
 public class when_an_order_has_been_shipped : Specification
 {
     sealed class RecordingNotices : IShipmentNotices

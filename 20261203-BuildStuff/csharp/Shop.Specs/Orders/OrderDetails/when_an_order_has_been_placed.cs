@@ -5,10 +5,6 @@ using Shop.Orders.PlaceOrder;
 
 namespace Shop.Orders.OrderDetails.for_OrderReadModel;
 
-/// <summary>
-/// Scenario A (read side).
-/// Given OrderPlaced, the projection creates the order read model with the status Placed.
-/// </summary>
 public class when_an_order_has_been_placed : Specification
 {
     ReadModelScenario<OrderReadModel> _scenario = null!;

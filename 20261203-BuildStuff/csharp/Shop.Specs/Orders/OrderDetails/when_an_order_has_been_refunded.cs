@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.OrderDetails.for_OrderReadModel;
 
-/// <summary>Scenario E (read side): the refund is reflected and the financial status is Refunded.</summary>
 public class when_an_order_has_been_refunded : Specification
 {
     ReadModelScenario<OrderReadModel> _scenario = null!;

@@ -3,12 +3,6 @@
 
 namespace Shop.Orders.ApplyDiscount.for_ApplyDiscount;
 
-/// <summary>
-/// Scenario B (command side).
-/// Given an order has been placed and is eligible for a discount,
-/// when a discount is applied,
-/// then a DiscountApplied event is recorded with the percentage and the amount.
-/// </summary>
 public class when_applying_a_discount : Specification
 {
     Slice<ApplyDiscount> _slice = null!;

@@ -5,11 +5,9 @@ using System.Globalization;
 
 namespace Shop.Orders.ReceivePayment;
 
-/// <summary>The fact: money arrived for an order.</summary>
 [EventType]
 public record PaymentReceived(Money Amount);
 
-/// <summary>The intent: the customer paid. The demo only accepts the exact outstanding amount.</summary>
 [Command]
 public record ReceivePayment(OrderId OrderId, Money Amount)
 {

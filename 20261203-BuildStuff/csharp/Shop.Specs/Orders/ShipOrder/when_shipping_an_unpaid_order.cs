@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.ShipOrder.for_ShipOrder;
 
-/// <summary>An order that has not been paid cannot ship.</summary>
 public class when_shipping_an_unpaid_order : Specification
 {
     Slice<ShipOrder> _slice = null!;

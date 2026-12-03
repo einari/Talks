@@ -9,11 +9,6 @@ using Shop.Orders.ShipOrder;
 
 namespace Shop.Orders;
 
-/// <summary>
-/// The decision model: what the state-changing slices need to know to accept or refuse a command.
-/// It is passive — nothing is stored. Chronicle folds the order's own history when a command asks for it,
-/// and guards the append so a competing write cannot slip in between the read and the decision.
-/// </summary>
 [Passive]
 [ReadModel]
 public record OrderState(

@@ -3,12 +3,6 @@
 
 namespace Shop.Orders.ReceivePayment.for_ReceivePayment;
 
-/// <summary>
-/// Scenario C (command side).
-/// Given an order has been placed with an outstanding amount (after its discount),
-/// when payment is received,
-/// then a PaymentReceived event is recorded.
-/// </summary>
 public class when_receiving_payment : Specification
 {
     Slice<ReceivePayment> _slice = null!;

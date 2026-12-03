@@ -9,11 +9,6 @@ using Shop.Orders.ShipOrder;
 
 namespace Shop.Orders.OrderDetails;
 
-/// <summary>
-/// The read model: a derived view of an order, rebuilt from its facts whenever the projection changes.
-/// Each <c>[FromEvent]</c> says which facts feed it, and same-named properties are mapped by themselves; the few
-/// property attributes left are the ones that calculate. Nothing here decides anything.
-/// </summary>
 [ReadModel]
 [FromEvent<OrderPlaced>]
 [FromEvent<DiscountApplied>]
@@ -41,11 +36,9 @@ public record OrderReadModel(
     string? TrackingNumber,
     [SetFromContext<OrderShipped>(nameof(EventContext.Occurred))] DateTimeOffset? ShippedAt)
 {
-    /// <summary>The query: one order by its id.</summary>
     public static async Task<OrderReadModel?> OrderById(OrderId id, IReadModels readModels) =>
         await readModels.GetInstanceById<OrderReadModel>(id.Value).ConfigureAwait(false);
 
-    /// <summary>The query: every order.</summary>
     public static async Task<IEnumerable<OrderReadModel>> AllOrders(IReadModels readModels) =>
         await readModels.GetInstances<OrderReadModel>().ConfigureAwait(false);
 }

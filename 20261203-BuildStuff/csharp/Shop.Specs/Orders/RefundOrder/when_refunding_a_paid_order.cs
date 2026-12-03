@@ -3,12 +3,6 @@
 
 namespace Shop.Orders.RefundOrder.for_RefundOrder;
 
-/// <summary>
-/// Scenario E (command side).
-/// Given an order has been paid and has not been refunded,
-/// when a refund is issued,
-/// then an OrderRefunded event is recorded for the amount that was paid.
-/// </summary>
 public class when_refunding_a_paid_order : Specification
 {
     Slice<RefundOrder> _slice = null!;

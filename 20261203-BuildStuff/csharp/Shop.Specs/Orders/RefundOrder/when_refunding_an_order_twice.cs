@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.RefundOrder.for_RefundOrder;
 
-/// <summary>An order that has already been refunded cannot be refunded again.</summary>
 public class when_refunding_an_order_twice : Specification
 {
     Slice<RefundOrder> _slice = null!;

@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.OrderDetails.for_OrderReadModel;
 
-/// <summary>Scenario D (read side): the shipment is reflected.</summary>
 public class when_an_order_has_been_shipped : Specification
 {
     ReadModelScenario<OrderReadModel> _scenario = null!;

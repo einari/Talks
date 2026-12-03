@@ -8,7 +8,6 @@ using Shop.Orders.ReceivePayment;
 
 namespace Shop.Development.for_DemoHistory;
 
-/// <summary>The seeded history must be a history the slices could really have produced.</summary>
 public class when_creating_the_demo_history : Specification
 {
     static readonly DateTimeOffset _now = new(2026, 12, 3, 9, 0, 0, TimeSpan.Zero);

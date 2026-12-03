@@ -3,7 +3,6 @@
 
 namespace Shop;
 
-/// <summary>The Chronicle event store that holds every fact of this sample.</summary>
 public static class ShopEventStore
 {
     public const string Name = "TimelineDemoCSharp";

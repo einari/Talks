@@ -3,11 +3,9 @@
 
 namespace Shop.Orders.ShipOrder;
 
-/// <summary>The fact: the order left the warehouse.</summary>
 [EventType]
 public record OrderShipped(string TrackingNumber);
 
-/// <summary>The intent: ship a paid order.</summary>
 [Command]
 public record ShipOrder(OrderId OrderId, string TrackingNumber)
 {
@@ -21,7 +19,6 @@ public record ShipOrder(OrderId OrderId, string TrackingNumber)
     };
 }
 
-/// <summary>A tracking number is required.</summary>
 public class ShipOrderValidator : CommandValidator<ShipOrder>
 {
     public ShipOrderValidator() =>

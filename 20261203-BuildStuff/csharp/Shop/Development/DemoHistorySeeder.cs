@@ -3,14 +3,8 @@
 
 namespace Shop.Development;
 
-/// <summary>
-/// Appends <see cref="DemoHistory"/> to an empty event log, with the time each fact really "happened" in the story.
-/// It runs once: when the first order already has events, the history is there and nothing is appended.
-/// Turn it off with <c>Demo:SeedHistory=false</c>.
-/// </summary>
 public partial class DemoHistorySeeder(IEventLog eventLog, IConfiguration configuration, TimeProvider clock, ILogger<DemoHistorySeeder> logger) : BackgroundService
 {
-    /// <inheritdoc/>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         if (!configuration.GetValue("Demo:SeedHistory", defaultValue: true))

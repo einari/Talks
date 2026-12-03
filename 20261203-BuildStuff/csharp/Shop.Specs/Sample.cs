@@ -10,10 +10,6 @@ using Shop.Orders.ShipOrder;
 
 namespace Shop;
 
-/// <summary>
-/// The sample data every language implementation shares (see /shared/sample-data.json).
-/// Ada orders a keyboard and two cables: 89.00 + 2 x 12.50 = 114.00. The 10% discount is 11.40, so 102.60 is due.
-/// </summary>
 public static class Sample
 {
     public static readonly OrderId OrderId = new(Guid.Parse("6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"));

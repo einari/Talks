@@ -5,12 +5,6 @@ using Cratis.Chronicle.Testing.EventSequences;
 
 namespace Shop.Orders.OrderDetails.for_OrderReadModel;
 
-/// <summary>
-/// Scenario F: rebuilding history.
-/// Given an order with a complete event history and a read model built from it,
-/// when the projection is rebuilt from the events,
-/// then the read model matches the expected state and no event was modified.
-/// </summary>
 public class when_the_projection_is_rebuilt : Specification
 {
     EventScenario _history = null!;

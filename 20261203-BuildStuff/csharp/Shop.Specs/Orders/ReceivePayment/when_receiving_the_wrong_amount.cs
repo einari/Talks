@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.ReceivePayment.for_ReceivePayment;
 
-/// <summary>The discount is part of the history, so paying the undiscounted total is refused.</summary>
 public class when_receiving_the_wrong_amount : Specification
 {
     Slice<ReceivePayment> _slice = null!;

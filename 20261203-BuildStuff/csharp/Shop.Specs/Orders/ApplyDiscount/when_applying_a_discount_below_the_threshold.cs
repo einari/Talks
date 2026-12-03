@@ -3,7 +3,6 @@
 
 namespace Shop.Orders.ApplyDiscount.for_ApplyDiscount;
 
-/// <summary>An order that is not eligible is refused, and no fact is recorded.</summary>
 public class when_applying_a_discount_below_the_threshold : Specification
 {
     Slice<ApplyDiscount> _slice = null!;
