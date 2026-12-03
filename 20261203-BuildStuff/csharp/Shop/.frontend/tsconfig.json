@@ -1,0 +1,16 @@
+{
+    "extends": "../../.frontend/tsconfig.base.json",
+    "compilerOptions": {
+        "allowImportingTsExtensions": true,
+        "baseUrl": ".."
+    },
+    "include": [
+        "../**/*.ts",
+        "../**/*.tsx"
+    ],
+    "exclude": [
+        "vite.config.ts",
+        "../wwwroot",
+        "../node_modules"
+    ]
+}

@@ -20,6 +20,13 @@ AGENTS.md
 CLAUDE.md
 .ai-work/
 
+# frontend (csharp/Shop/.frontend): the yarn release is committed, the rest is generated
+wwwroot/
+*.tsbuildinfo
+.eslintcache
+.yarn/*
+!.yarn/releases
+
 # local-only
 .env
 *.log

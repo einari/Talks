@@ -7,7 +7,7 @@ namespace Shop.Carts.AddItemToCart;
 
 [EventType]
 public record ItemAddedToCart(Sku Sku, Quantity Quantity);
-
+    
 [Command]
 public record AddItemToCart(CartId CartId, Sku Sku, Quantity Quantity)
 {

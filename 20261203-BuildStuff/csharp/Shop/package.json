@@ -1,0 +1,26 @@
+{
+  "name": "shop",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "yarn g:dev",
+    "build": "yarn g:build",
+    "lint": "yarn g:lint",
+    "lint:ci": "yarn g:lint:ci",
+    "test": "yarn g:test",
+    "test:watch": "yarn g:test:watch",
+    "compile": "yarn g:compile",
+    "ci": "cd $INIT_CWD && yarn test --passWithNoTests && yarn lint:ci && tsc -b .frontend/tsconfig.json"
+  },
+  "dependencies": {
+    "@cratis/arc": "^25.15.0",
+    "@cratis/arc.react": "^25.15.0",
+    "@cratis/arc.vite": "^25.15.0",
+    "@cratis/components": "^4.82.0",
+    "@cratis/fundamentals": "^7.36.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reflect-metadata": "0.2.2"
+  }
+}
