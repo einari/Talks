@@ -5,6 +5,9 @@ Sample code for the Build Stuff 2026 talk *Your system is a timeline. Start trea
 One small e-commerce order, told seven times — C#, Kotlin, Java, TypeScript, Go, Elixir and Screenplay — all on
 [Cratis Chronicle](https://github.com/Cratis/Chronicle) for event storage and projections.
 
+**Learn more:** [cratis.io](https://cratis.io) for the platform and its documentation, and
+[cratis.studio](https://cratis.studio) for Cratis Studio, where event models are designed and built.
+
 > We've spent decades building software that forgets. It's time we started building software that remembers.
 
 ## The story every implementation tells
@@ -44,7 +47,7 @@ same answer. Nothing in the log is ever edited.
 | [`elixir/`](elixir) | **Arc Elixir** (Plug + Bandit) + Chronicle | native client |
 | [`screenplay/`](screenplay) | the same behavior as a Cratis Screenplay model | compiler and in-memory runner |
 | [`shared/sample-data.json`](shared/sample-data.json) | the data and expected outcomes every implementation uses | — |
-| [`infrastructure/`](infrastructure) | `docker-compose.yml` for the Chronicle kernel | — |
+| [`docker-compose.yml`](docker-compose.yml) | the Chronicle kernel (with Workbench) on port 35100 | — |
 | [`docs/`](docs) | [comparison](docs/comparison.md), [demo guide](docs/demo-guide.md), [limitations](docs/limitations.md) | — |
 
 Every language has a **native** Chronicle SDK; none of this is an HTTP shim. Where a language could not do something the
@@ -71,25 +74,34 @@ Orders/
 
 ## Run it
 
-You need Docker for the Chronicle kernel, plus the toolchain for whichever language you want to run.
+### 1. Start Chronicle
+
+Every implementation needs a Chronicle kernel. You need [Docker](https://docs.docker.com/get-docker/), then, from the repository root:
 
 ```bash
-docker compose up -d     # kernel on :35100, Workbench at https://localhost:35100
+docker compose up -d       # the kernel (with its own MongoDB) on localhost:35100
+docker compose ps          # wait until it says "healthy"
 ```
 
-Port 35100 taken? `CHRONICLE_PORT=35200 docker compose up -d`, and give each app that
-port in its connection string (each README shows how).
+| What | Address |
+| --- | --- |
+| **Chronicle Workbench** | <https://localhost:35100> |
+| Chronicle connection string (what the apps use) | `chronicle://chronicle-dev-client:chronicle-dev-secret@localhost:35100` |
 
-### Beside other Chronicle stacks (Studio, `cratis run`)
+The Workbench is **HTTPS only**: `http://localhost:35100` will not connect. It uses a development certificate, so accept the
+browser's certificate warning the first time. The port is published on `127.0.0.1` only, so the kernel (which has
+development credentials) is not reachable from other machines.
 
-The root [`docker-compose.yml`](docker-compose.yml) runs a kernel on **35100**, so it can run while Cratis Studio
-(`./run.sh --alt-ports`, Chronicle on 45000) is up and while `cratis run` in `screenplay/` uses its own defaults (Chronicle
-35000, the solution on 9090).
+In the Workbench, pick the event store for the implementation you are running (for example `TimelineDemoCSharp`) to see the
+event log, observers and read models, and use **Time Machine** on a read model instance to step through its history.
 
-```bash
-docker compose up -d                       # kernel on :35100, Workbench at https://localhost:35100
-source scripts/parallel-kernel-env.sh      # every sample and scripts/test-all.sh now use it
-```
+Port 35100 taken? `CHRONICLE_PORT=35200 docker compose up -d`, and give each app that port in its connection string (each
+language's README shows how). The kernel keeps its data inside the container, so `docker compose down && docker compose up -d` starts over with an empty one.
+
+Every sample defaults to this kernel, so there is nothing to configure. `source scripts/parallel-kernel-env.sh` points every
+sample and `scripts/test-all.sh` at it explicitly (or at `CHRONICLE_PORT` when you changed it).
+
+### 2. Run an implementation
 
 | Language | Prerequisites | Run | Test (no kernel) | App port |
 | --- | --- | --- | --- | --- |
@@ -99,12 +111,63 @@ source scripts/parallel-kernel-env.sh      # every sample and scripts/test-all.s
 | TypeScript | Node 22+ | `cd typescript && npm install && npm start` | `npm test` | 5400 |
 | Go | Go 1.26+ | `cd go && go run .` | `go test ./...` | 5500 |
 | Elixir | Elixir 1.18+ / OTP 27+ | `cd elixir && mix deps.get && mix run --no-halt` | `mix test` | 5600 |
-| Screenplay | the `screenplay` CLI | `cd screenplay && screenplay test shop.play` | (same) | — |
+| Screenplay | the [Cratis CLI](https://www.cratis.io/cli/getting-started/) | `cd screenplay && cratis run` | `cd screenplay && screenplay test application.play` | 9090 |
 
-The C# app also **seeds a month of generated history** the first time it starts, so there is something to explore
-([csharp/README.md](csharp/README.md)).
+The C# app also **seeds a month of generated history** the first time it starts (every fact with its own time and
+correlation id), so there is something to explore straight away ([csharp/README.md](csharp/README.md)).
 
 `scripts/test-all.sh` runs every suite sequentially; `scripts/test-all.sh --kernel` adds the specs that need a live kernel.
+
+#### The C# frontend
+
+The C# sample generates typed TypeScript proxies beside the C# on every build, and has a small React frontend in
+`csharp/Shop/.frontend` (Vite, yarn):
+
+```bash
+cd csharp
+yarn install               # once
+dotnet run --project Shop  # the API on http://localhost:5100
+yarn dev                   # the frontend on http://localhost:5173, proxying /api to the API
+```
+
+### 3. The Screenplay, with the Cratis CLI
+
+[`screenplay/`](screenplay) holds the same behavior as a [Screenplay](https://www.cratis.io) model: `.play` files
+describing commands, events, projections, screens and specifications as intent, not code. The Cratis CLI compiles it, tests
+it and **runs it** in a local sandbox, no code needed.
+
+**Install the CLI** by following the [Cratis CLI installation guide](https://www.cratis.io/cli/getting-started/) (Homebrew,
+a native binary or the .NET global tool). `cratis run` also needs Docker.
+
+```bash
+cd screenplay
+cratis run                 # boots a throwaway Stage sandbox from the .play files in this folder
+```
+
+When it says *Ready*, the sandbox serves:
+
+| What | Address |
+| --- | --- |
+| The running application (Stage API) | <http://localhost:9090> |
+| API reference | <http://localhost:9090/scalar/v1> |
+| Chronicle Workbench of the sandbox | <https://localhost:35000> (HTTPS only; the sign-in is printed by `cratis run` and described in the [`cratis run` reference](https://www.cratis.io/cli/reference/run/)) |
+
+`cratis run` uses its own kernel on 35000, so it can run at the same time as the kernel from `docker compose` (35100). Press
+Ctrl+C to stop it; `cratis run --detach` leaves it running (stop it with `cratis stop`), and `--sample-data` seeds the sandbox.
+
+Working with the model:
+
+```bash
+cd screenplay
+screenplay .                          # compile everything reachable from application.play: 0 errors
+screenplay test application.play      # run every Given/When/Then specification in the model
+screenplay . --check all              # what a renderer would still want (forms, navigation, UI profile)
+```
+
+Edit a `.play` file, run `screenplay test application.play`, then `cratis run` again to see the change live.
+[screenplay/README.md](screenplay/README.md) explains the layout, and [`seed.play`](screenplay/seed.play) holds the seed
+data the sandbox starts with. The C# **Carts** sample keeps its Screenplay beside the code, in
+[`csharp/Shop/CartsFinished`](csharp/Shop/CartsFinished), and is imported by the Shop module.
 
 ### Specs that need the kernel
 
@@ -117,7 +180,7 @@ An in-process test kit cannot reimplement Chronicle's projection engine, and whe
 | TypeScript | commands, reducers | read-model scenarios A–F | `npm run test:kernel` |
 | Go | commands, reducer, reactor | read-model scenarios A–F | `CHRONICLE_INTEGRATION_CONNECTION_STRING=… go test ./...` |
 | Elixir | commands, decision model | read-model scenarios A–F, fluent projection | `CHRONICLE_INTEGRATION_CONNECTION_STRING=… mix test --only integration` |
-| Screenplay | all 16 specifications | — | — |
+| Screenplay | every specification in the model | — | — |
 
 ## Given / When / Then
 
