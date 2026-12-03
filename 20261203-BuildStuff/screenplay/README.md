@@ -4,7 +4,7 @@
 (module, feature, slice; one slice per file). [`seed.play`](seed.play) holds the seed data.
 
 ```bash
-../scripts/run-screenplay.sh            # run the model in a local sandbox (needs the Cratis CLI and Docker)
+cratis run                              # run the model in a local sandbox (needs the Cratis CLI and Docker)
 screenplay test application.play        # every Given/When/Then specification, executable
 screenplay .                            # compiles the whole application
 screenplay . --check all                # what a renderer would still want (forms, navigation, UI profile)
