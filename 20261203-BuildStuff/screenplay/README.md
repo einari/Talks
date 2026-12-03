@@ -22,13 +22,13 @@ into a `Generated` folder in this directory (git-ignored: render again to recrea
 
 | Script | Target | Output | Then |
 | --- | --- | --- | --- |
-| [`../scripts/render-cratis.sh`](../scripts/render-cratis.sh) | **Cratis**: C# on Arc + Chronicle | `Generated/Cratis` | `cd Generated/Cratis && dotnet run` (see its `README.md`) |
-| [`../scripts/render-axon.sh`](../scripts/render-axon.sh) | **Axon**: a Java application (experimental) | `Generated/Axon` | `cd Generated/Axon && ./mvnw spring-boot:run` (JDK 25+) |
+| [`render-cratis.sh`](render-cratis.sh) | **Cratis**: C# on Arc + Chronicle | `Generated/Cratis` | `cd Generated/Cratis && dotnet run` (see its `README.md`) |
+| [`render-axon.sh`](render-axon.sh) | **Axon**: a Java application (experimental) | `Generated/Axon` | `cd Generated/Axon && ./mvnw spring-boot:run` (JDK 25+) |
 
 ```bash
-scripts/render-cratis.sh            # from the repository root
-scripts/render-axon.sh
-scripts/render-cratis.sh --check    # only report what a render would change; writes nothing
+./render-cratis.sh                  # from this folder
+./render-axon.sh
+./render-cratis.sh --check          # only report what a render would change; writes nothing
 ```
 
 Both render the application as `Shop`, and pass any extra option on to `cratis render` (see the
