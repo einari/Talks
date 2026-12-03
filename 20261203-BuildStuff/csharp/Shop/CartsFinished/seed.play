@@ -1,0 +1,19 @@
+// One cart, told in six facts. It ends with a single item: 2 x Value Coffee.
+seed "A cart's story"
+  for "c0a7f3e1-0000-4000-8000-000000000001"
+    ItemAddedToCart
+      sku = "Organic Milk"
+      quantity = 1
+    ItemAddedToCart
+      sku = "Premium Coffee"
+      quantity = 1
+    ItemQuantityChanged
+      sku = "Premium Coffee"
+      quantity = 2
+    ItemRemovedFromCart
+      sku = "Organic Milk"
+    ItemAddedToCart
+      sku = "Value Coffee"
+      quantity = 2
+    ItemRemovedFromCart
+      sku = "Premium Coffee"

@@ -15,6 +15,7 @@ builder.Services.AddSingleton<Shop.Orders.NotifyShipment.IShipmentNotices, Shop.
 
 // Development only: gives the event log a month of history to explore. See Demo:SeedHistory in appsettings.json.
 builder.Services.AddHostedService<Shop.Development.DemoHistorySeeder>();
+builder.Services.AddHostedService<Shop.Development.DemoCartSeeder>();
 
 var app = builder.Build();
 app.UseRouting();

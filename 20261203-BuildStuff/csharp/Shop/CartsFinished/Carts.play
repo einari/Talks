@@ -8,3 +8,4 @@ feature Carts
   import "ChangeItemQuantity/ChangeItemQuantity.play"
   import "RemoveItemFromCart/RemoveItemFromCart.play"
   import "CartView/Cart.play"
+  import "seed.play"
