@@ -32,7 +32,8 @@ app.UseCratisArc();
 app.UseCratisChronicle();
 
 // Read-only event model explorer at /.cratis/event-model, built from the source of this project.
-if (app.Environment.IsDevelopment())
+// This is a demo host that is not necessarily started in the Development environment, so a setting (Demo:EventModel) controls it instead.
+if (app.Configuration.GetValue("Demo:EventModel", defaultValue: true))
 {
     app.MapCratisEventModel();
 }
