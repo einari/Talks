@@ -3,10 +3,16 @@
 
 namespace Shop.Development;
 
-public partial class DemoHistorySeeder(IEventLog eventLog, IConfiguration configuration, TimeProvider clock, ILogger<DemoHistorySeeder> logger) : BackgroundService
+public partial class DemoHistorySeeder(IServiceScopeFactory scopeFactory, IConfiguration configuration, TimeProvider clock, ILogger<DemoHistorySeeder> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        // IEventLog is scoped, so it cannot be injected into this singleton hosted service. Yield first so the host
+        // finishes starting (and the Chronicle client connects and registers its event types) before the seeding begins.
+        await Task.Yield();
+        using var scope = scopeFactory.CreateScope();
+        var eventLog = scope.ServiceProvider.GetRequiredService<IEventLog>();
+
         if (!configuration.GetValue("Demo:SeedHistory", defaultValue: true))
         {
             return;

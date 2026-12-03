@@ -6,6 +6,9 @@
         <!-- Stable, human-readable Chronicle registration identity; also stamps what the client registers. -->
         <Version>1.0.0</Version>
         <CratisReadProtection>On</CratisReadProtection>
+        <!-- The Shop host serves the read-only event model explorer (/.cratis/event-model) in Development, so it embeds the model generated from its source.
+             The hand-written Screenplay in ../screenplay stays the source of truth; the build disables this for everything else. -->
+        <CratisEmbeddedScreenplayEnabled>true</CratisEmbeddedScreenplayEnabled>
         <!-- Every build writes typed TypeScript clients beside the C# they come from (Orders/PlaceOrder/PlaceOrder.ts next to PlaceOrder.cs),
              the same setup as Direct and Studio. -->
         <CratisProxiesOutputPath>$(MSBuildProjectDirectory)</CratisProxiesOutputPath>

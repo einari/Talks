@@ -31,4 +31,10 @@ app.MapControllers();
 app.UseCratisArc();
 app.UseCratisChronicle();
 
+// Read-only event model explorer at /.cratis/event-model, built from the source of this project.
+if (app.Environment.IsDevelopment())
+{
+    app.MapCratisEventModel();
+}
+
 await app.RunAsync().ConfigureAwait(false);
