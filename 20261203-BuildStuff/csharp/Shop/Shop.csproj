@@ -6,9 +6,17 @@
         <!-- Stable, human-readable Chronicle registration identity; also stamps what the client registers. -->
         <Version>1.0.0</Version>
         <CratisReadProtection>On</CratisReadProtection>
-        <!-- Every build writes typed TypeScript clients for the commands and queries here; a frontend imports them from this folder. -->
-        <CratisProxiesOutputPath>$(MSBuildProjectDirectory)/../Proxies</CratisProxiesOutputPath>
+        <!-- Every build writes typed TypeScript clients beside the C# they come from (Orders/PlaceOrder/PlaceOrder.ts next to PlaceOrder.cs),
+             the same setup as Direct and Studio. -->
+        <CratisProxiesOutputPath>$(MSBuildProjectDirectory)</CratisProxiesOutputPath>
+        <CratisProxiesSkipOutputDeletion>true</CratisProxiesSkipOutputDeletion>
+        <CratisProxiesUseSourceFileAsOutputFile>true</CratisProxiesUseSourceFileAsOutputFile>
     </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Drop the leading Shop segment from the output layout only; the routes keep /api/shop/... -->
+        <NamespaceRoot Include="shop" Namespace="Shop" Folder="" />
+    </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Cratis" />
