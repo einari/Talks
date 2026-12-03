@@ -3,13 +3,14 @@
     <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
     <!--
-        Carts is the finished sample for live coding: it is kept out of the build so the module can be written from scratch on stage.
+        CartsFinished is the finished Carts sample for live coding (its namespace stays Shop.Carts): it is kept out of the build
+        so the module can be written from scratch on stage.
         Remove (or set to false) this property to build the finished sample.
     -->
     <PropertyGroup>
-        <ExcludeFinishedCartsSample Condition="'$(ExcludeFinishedCartsSample)' == ''">true</ExcludeFinishedCartsSample>
+        <ExcludeCartsFinished Condition="'$(ExcludeCartsFinished)' == ''">true</ExcludeCartsFinished>
     </PropertyGroup>
-    <PropertyGroup Condition="'$(ExcludeFinishedCartsSample)' == 'true'">
-        <DefaultItemExcludes>$(DefaultItemExcludes);Carts/**</DefaultItemExcludes>
+    <PropertyGroup Condition="'$(ExcludeCartsFinished)' == 'true'">
+        <DefaultItemExcludes>$(DefaultItemExcludes);CartsFinished/**</DefaultItemExcludes>
     </PropertyGroup>
 </Project>
