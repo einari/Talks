@@ -1,0 +1,26 @@
+# The talk's own Chronicle kernel, on ports that no other stack on this machine uses by default.
+#
+#   docker compose up -d              # kernel on localhost:35100, Workbench at https://localhost:35100
+#   source scripts/parallel-kernel-env.sh   # point the apps and scripts/test-all.sh at it
+#
+# Who uses what, so all of these run at the same time:
+#
+#   Cratis Studio  ./run.sh --alt-ports     Chronicle 45000 (and the rest of its backing services at +10000)
+#   cratis run     in screenplay/           Chronicle 35000, the solution on 9090 - its defaults, untouched
+#   this file      docker compose up        Chronicle 35100
+#   the apps       csharp 5100, kotlin 5200, java 5300, typescript 5400, go 5500, elixir 5600
+#
+# Another port? CHRONICLE_PORT=35200 docker compose up -d, and source the script with the same CHRONICLE_PORT.
+#
+# The development image bundles its own MongoDB, so nothing else is needed and nothing else is published.
+name: timeline-demo-parallel
+services:
+  chronicle:
+    image: cratis/chronicle:latest-development
+    ports:
+      - "127.0.0.1:${CHRONICLE_PORT:-35100}:35000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sk https://localhost:35000/health | grep -q Healthy"]
+      interval: 5s
+      timeout: 5s
+      retries: 30

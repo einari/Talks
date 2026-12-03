@@ -1,0 +1,20 @@
+# Chronicle kernel for every sample in this repository.
+#
+#   docker compose up -d                       # kernel on localhost:35000
+#   CHRONICLE_PORT=35100 docker compose up -d  # another host port when 35000 is taken
+#
+# The Workbench (event log, observers, read-model replay) is served by the same port: https://localhost:35000
+# (accept the development certificate).
+#
+# The development image bundles its own MongoDB, so nothing else is needed.
+name: timeline-demo
+services:
+  chronicle:
+    image: cratis/chronicle:latest-development
+    ports:
+      - "127.0.0.1:${CHRONICLE_PORT:-35000}:35000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sk https://localhost:35000/health | grep -q Healthy"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
