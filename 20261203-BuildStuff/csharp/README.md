@@ -32,7 +32,7 @@ Shop.Specs/          Given/When/Then for scenarios A–F (in-process, no kernel)
 
 ```bash
 docker compose up -d                                  # from the repo root: kernel on :35100
-dotnet run --project Shop                                            # http://localhost:5100
+./run.sh                                              # Shop in Development, from csharp/: http://localhost:5100
 # kernel on another port?
 Cratis__Chronicle__ConnectionString='chronicle://chronicle-dev-client:chronicle-dev-secret@localhost:35200' dotnet run --project Shop
 ```
