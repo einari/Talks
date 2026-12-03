@@ -111,7 +111,7 @@ sample and `scripts/test-all.sh` at it explicitly (or at `CHRONICLE_PORT` when y
 | TypeScript | Node 22+ | `cd typescript && npm install && npm start` | `npm test` | 5400 |
 | Go | Go 1.26+ | `cd go && go run .` | `go test ./...` | 5500 |
 | Elixir | Elixir 1.18+ / OTP 27+ | `cd elixir && mix deps.get && mix run --no-halt` | `mix test` | 5600 |
-| Screenplay | the [Cratis CLI](https://www.cratis.io/cli/getting-started/) | `cd screenplay && cratis run` | `cd screenplay && screenplay test application.play` | 9090 |
+| Screenplay | the [Cratis CLI](https://www.cratis.io/cli/getting-started/) | `scripts/run-screenplay.sh` | `cd screenplay && screenplay test application.play` | 9090 |
 
 The C# app also **seeds a month of generated history** the first time it starts (every fact with its own time and
 correlation id), so there is something to explore straight away ([csharp/README.md](csharp/README.md)).
@@ -140,9 +140,14 @@ it and **runs it** in a local sandbox, no code needed.
 a native binary or the .NET global tool). `cratis run` also needs Docker.
 
 ```bash
-cd screenplay
-cratis run                 # boots a throwaway Stage sandbox from the .play files in this folder
+scripts/run-screenplay.sh  # boots a throwaway Stage sandbox from the model; extra options go to `cratis run`
 ```
+
+Why a script and not plain `cratis run`? `cratis run` mounts one folder and nothing outside it, and this model is in two
+places on purpose: the application in [`screenplay/`](screenplay), and the Carts slices with their `.play` files beside the
+C# in [`csharp/Shop/CartsFinished`](csharp/Shop/CartsFinished). The script copies the `.play` files of both into a temporary
+folder with the same layout and runs that. (`cd screenplay && cratis run` still works, but without the Carts slices it
+refuses the model, because `screenplay/Shop/Shop.play` imports them.)
 
 When it says *Ready*, the sandbox serves:
 
@@ -150,10 +155,10 @@ When it says *Ready*, the sandbox serves:
 | --- | --- |
 | The running application (Stage API) | <http://localhost:9090> |
 | API reference | <http://localhost:9090/scalar/v1> |
-| Chronicle Workbench of the sandbox | <https://localhost:35000> (HTTPS only; the sign-in is printed by `cratis run` and described in the [`cratis run` reference](https://www.cratis.io/cli/reference/run/)) |
+| Chronicle Workbench of the sandbox | <https://localhost:35000>, HTTPS only. Sign in with `admin` / `ChangeMeNow!` (see the [`cratis run` reference](https://www.cratis.io/cli/reference/run/)) |
 
 `cratis run` uses its own kernel on 35000, so it can run at the same time as the kernel from `docker compose` (35100). Press
-Ctrl+C to stop it; `cratis run --detach` leaves it running (stop it with `cratis stop`), and `--sample-data` seeds the sandbox.
+Ctrl+C to stop it. Add `--sample-data` to seed the sandbox, or use `cratis stop` to stop one that is left running.
 
 Working with the model:
 
@@ -164,7 +169,7 @@ screenplay test application.play      # run every Given/When/Then specification 
 screenplay . --check all              # what a renderer would still want (forms, navigation, UI profile)
 ```
 
-Edit a `.play` file, run `screenplay test application.play`, then `cratis run` again to see the change live.
+Edit a `.play` file, run `screenplay test application.play`, then restart `scripts/run-screenplay.sh` to see the change live.
 [screenplay/README.md](screenplay/README.md) explains the layout, and [`seed.play`](screenplay/seed.play) holds the seed
 data the sandbox starts with. The C# **Carts** sample keeps its Screenplay beside the code, in
 [`csharp/Shop/CartsFinished`](csharp/Shop/CartsFinished), and is imported by the Shop module.
