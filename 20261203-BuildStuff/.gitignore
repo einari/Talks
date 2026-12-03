@@ -1,0 +1,27 @@
+# build output and caches
+bin/
+obj/
+build/
+.gradle/
+.kotlin/
+node_modules/
+_build/
+deps/
+*.beam
+erl_crash.dump
+.DS_Store
+
+# Cratis AI corpus is installed by `cratis ai install`; see README "Cratis AI corpus".
+# Only .cratis/ai.json and .cratis/ai.manifest.json are committed: they record what to reinstall.
+.cratis/ai/
+.claude/
+.pi/
+AGENTS.md
+CLAUDE.md
+.ai-work/
+
+# local-only
+.env
+*.log
+
+.playwright-mcp/

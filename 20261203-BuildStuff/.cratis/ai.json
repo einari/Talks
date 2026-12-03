@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "harnesses": [
+    "pi",
+    "claude"
+  ],
+  "profiles": [
+    "cratis/application",
+    "cratis/engineering"
+  ],
+  "languages": [
+    "csharp",
+    "kotlin",
+    "java",
+    "typescript",
+    "go",
+    "elixir",
+    "react"
+  ]
+}
