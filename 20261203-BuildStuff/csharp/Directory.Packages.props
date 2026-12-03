@@ -1,0 +1,24 @@
+<Project>
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+        <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageVersion Include="StyleCop.Analyzers" Version="1.2.0-beta.556" NoWarn="NU5104" />
+        <PackageVersion Include="Roslynator.Analyzers" Version="5.0.1" />
+        <PackageVersion Include="Meziantou.Analyzer" Version="3.0.342" />
+        <!-- Versions match the Cratis Samples repository; bump them together. -->
+        <PackageVersion Include="Cratis" Version="23.18.0" />
+        <PackageVersion Include="Cratis.Arc.Chronicle.Testing" Version="23.18.0" />
+        <PackageVersion Include="Cratis.Chronicle" Version="19.183.2" />
+        <PackageVersion Include="Cratis.Chronicle.AspNetCore" Version="19.183.2" />
+        <PackageVersion Include="Cratis.Chronicle.Testing" Version="19.183.2" />
+        <PackageVersion Include="Cratis.Specifications" Version="5.3.0" />
+        <PackageVersion Include="Cratis.Specifications.XUnit.v3" Version="5.3.0" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+        <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.2" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+        <!-- Security: pins the transitive package above the advisory range, as the Samples repository does. -->
+        <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+    </ItemGroup>
+</Project>

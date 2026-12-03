@@ -1,0 +1,38 @@
+<Project>
+    <!-- The same analyzer setup as Cratis Direct and Studio: .editorconfig and .globalconfig sit beside this file. -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>true</ImplicitUsings>
+        <Nullable>enable</Nullable>
+
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <RunAnalyzersDuringBuild>True</RunAnalyzersDuringBuild>
+        <RunAnalyzersDuringLiveAnalysis>True</RunAnalyzersDuringLiveAnalysis>
+        <RunAnalyzers>True</RunAnalyzers>
+        <EnableNETAnalyzers>True</EnableNETAnalyzers>
+        <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);NU1507;CS1591</NoWarn>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+        <!-- Direct turns the embedded Screenplay generator off too; the Screenplay model in ../screenplay is written by hand. -->
+        <CratisEmbeddedScreenplayEnabled>false</CratisEmbeddedScreenplayEnabled>
+    </PropertyGroup>
+
+    <!-- Use only this folder's .globalconfig; /Volumes/Code/Talks/.globalconfig belongs to the other talks. -->
+    <PropertyGroup>
+        <DiscoverGlobalAnalyzerConfigFiles>false</DiscoverGlobalAnalyzerConfigFiles>
+    </PropertyGroup>
+    <ItemGroup>
+        <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory).globalconfig" />
+        <EditorConfigFiles Include="$(MSBuildThisFileDirectory).globalconfig" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="StyleCop.Analyzers" PrivateAssets="All" />
+        <PackageReference Include="Roslynator.Analyzers" PrivateAssets="All" />
+        <PackageReference Include="Meziantou.Analyzer" PrivateAssets="All" />
+    </ItemGroup>
+</Project>
