@@ -1,0 +1,24 @@
+{
+  "name": "timeline-typescript",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "generate": "arc-proxygenerator --project \"$PWD/tsconfig.json\" --artifacts \"$PWD/Features\" --output \"$PWD/Features\" --use-proxy-file-suffix --metadata \"$PWD/Features/generatedMetadata.ts\"",
+    "start": "tsx main.ts",
+    "test": "vitest run",
+    "test:kernel": "vitest run --config vitest.kernel.config.ts"
+  },
+  "dependencies": {
+    "@cratis/platform": "1.0.0",
+    "@cratis/fundamentals": "7.36.1",
+    "reflect-metadata": "0.2.2"
+  },
+  "devDependencies": {
+    "@cratis/arc.proxygenerator": "1.0.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.2",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "strict": true,
+        "lib": [
+            "ES2022",
+            "ESNext.Decorators"
+        ],
+        "types": [
+            "node",
+            "vitest/globals"
+        ],
+        "skipLibCheck": true,
+        "noEmit": true,
+        "verbatimModuleSyntax": true,
+        "noUnusedParameters": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true
+    },
+    "include": [
+        "main.ts",
+        "Features/**/*.ts",
+        "vitest*.ts"
+    ],
+    "exclude": [
+        "Features/**/*.proxy.ts",
+        "Features/generatedMetadata.ts"
+    ]
+}
