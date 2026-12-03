@@ -1,8 +1,6 @@
 // Copyright (c) Cratis. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using Cratis.Chronicle.Testing.EventSequences;
-
 namespace Shop.Orders.OrderTimeline.for_OrderTimeline;
 
 public class when_an_order_has_lived_its_life : Specification

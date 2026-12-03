@@ -4,7 +4,6 @@
 using Cratis.Chronicle.Testing.Reactors;
 using Microsoft.Extensions.DependencyInjection;
 using Shop.Orders.OrderDetails;
-using Shop.Orders.PlaceOrder;
 
 namespace Shop.Orders.NotifyShipment.for_ShipmentNotice;
 
