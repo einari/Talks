@@ -1,0 +1,20 @@
+// ============================================================
+// Shop - one order, told as a timeline
+//
+// The root reads as the table of contents. Folders mirror the model: a module holds features, a feature holds
+// slices, and every slice is one file. 'screenplay .' compiles everything reachable from here.
+// ============================================================
+
+domain Shop
+
+command reads protected
+reaction batches atomic
+
+// What the whole application shares.
+import "Shared/*.play"
+
+// The shell everything renders inside.
+import "Shell/*.play"
+
+// The one module; it imports its features, and they import their slices.
+import "Shop/Shop.play"

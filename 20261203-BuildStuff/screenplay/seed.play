@@ -1,0 +1,85 @@
+// Seed data is events, appended per event source id: the same facts the slices produce, so seeded orders flow through
+// every projection exactly like placed ones. Stage skips a source that already has history.
+//
+// Seeded facts do not run reactions, so the shipments carry their ShipmentNoticeSent too.
+//
+// Four orders in four stages of life, for three customers. Ada's first order is the story the whole talk tells
+// (114.00, 11.40 off, 102.60 paid, shipped TRK-0001), and it is the one every language's specs use.
+
+seed "Orders so far"
+  for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+    OrderPlaced
+      customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001"
+      lines
+        item
+          productId = "KB-100"
+          productName = "Mechanical keyboard"
+          quantity = 1
+          unitPrice = 89
+        item
+          productId = "CB-200"
+          productName = "USB-C cable"
+          quantity = 2
+          unitPrice = 12.5
+      total = 114
+    DiscountApplied
+      percentage = 10
+      amount = 11.4
+    PaymentReceived
+      amount = 102.6
+    OrderShipped
+      trackingNumber = "TRK-0001"
+    ShipmentNoticeSent
+      trackingNumber = "TRK-0001"
+  for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0102"
+    OrderPlaced
+      customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001"
+      lines
+        item
+          productId = "ST-300"
+          productName = "Sticker"
+          quantity = 1
+          unitPrice = 4
+      total = 4
+  for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0103"
+    OrderPlaced
+      customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0002"
+      lines
+        item
+          productId = "MN-400"
+          productName = "4K monitor"
+          quantity = 1
+          unitPrice = 329
+      total = 329
+    DiscountApplied
+      percentage = 10
+      amount = 32.9
+    PaymentReceived
+      amount = 296.1
+  for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0104"
+    OrderPlaced
+      customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0003"
+      lines
+        item
+          productId = "HP-800"
+          productName = "Noise-cancelling headphones"
+          quantity = 1
+          unitPrice = 199
+        item
+          productId = "DM-700"
+          productName = "Desk mat"
+          quantity = 1
+          unitPrice = 24
+      total = 223
+    DiscountApplied
+      percentage = 10
+      amount = 22.3
+    PaymentReceived
+      amount = 200.7
+    OrderShipped
+      trackingNumber = "TRK-0002"
+    ShipmentNoticeSent
+      trackingNumber = "TRK-0002"
+    OrderRefunded
+      amount = 200.7
+      reason = "Arrived damaged"

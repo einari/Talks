@@ -1,0 +1,47 @@
+slice StateChange ReceivePayment
+
+  command ReceivePayment
+    description "The intent: the customer paid. The demo only accepts the exact outstanding amount."
+    orderId OrderId identifier
+    amount Money
+    reads OrderState by orderId
+    validate
+      require OrderState.status == placed
+        message "The order has already been paid."
+      require amount == OrderState.amountDue
+        message "Payment must be exactly the outstanding amount."
+    produces PaymentReceived
+      for orderId
+      amount = amount
+
+  event PaymentReceived
+    description "The fact: money arrived for an order."
+    amount Money
+
+  specification ReceivingTheOutstandingAmount
+    description "Scenario C (command side): given an order with an outstanding amount after its discount, when payment is received, then PaymentReceived is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    when ReceivePayment
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    then PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+
+  specification RefusingTheUndiscountedTotal
+    description "The discount is part of the history, so paying the undiscounted total is refused."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    when ReceivePayment
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 114
+    then error "Payment must be exactly the outstanding amount."

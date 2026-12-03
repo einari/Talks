@@ -1,0 +1,5 @@
+// Placed in module Shop by Shop.play.
+feature Customers
+  description "The same facts, seen per customer instead of per order"
+
+  import "*.play"

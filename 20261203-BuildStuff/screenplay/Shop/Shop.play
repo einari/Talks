@@ -1,0 +1,39 @@
+// The Shop module: orders, from the moment a customer places one to the day it may be refunded.
+// A form is discovered by its command: every 'action' on a screen renders the command's form as its input surface.
+module Shop
+  description "Selling, getting paid for, shipping and refunding orders - and remembering all of it"
+
+  form PlaceOrderForm for PlaceOrder
+    generation auto
+    field customerId label "Customer"
+    field lines label "Items"
+    field total label "Total"
+    columns auto
+    on submit navigate to Orders
+
+  form ApplyDiscountForm for ApplyDiscount
+    generation auto
+    field amount label "Discount amount"
+    columns auto
+    on submit navigate to Orders
+
+  form ReceivePaymentForm for ReceivePayment
+    generation auto
+    field amount label "Amount received"
+    columns auto
+    on submit navigate to Orders
+
+  form ShipOrderForm for ShipOrder
+    generation auto
+    field trackingNumber label "Tracking number"
+    columns auto
+    on submit navigate to Orders
+
+  form RefundOrderForm for RefundOrder
+    generation auto
+    field reason label "Reason for the refund"
+    columns auto
+    on submit navigate to Orders
+
+  import "Orders/Orders.play"
+  import "Customers/Customers.play"

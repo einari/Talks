@@ -1,0 +1,68 @@
+slice StateChange RefundOrder
+
+  command RefundOrder
+    description "The intent: refund a paid order, once. What was paid, after any discount, is what is returned."
+    orderId OrderId identifier
+    reason String
+    reads OrderState by orderId
+    validate
+      reason not empty message "A reason is required."
+      require OrderState.status != placed
+        message "An order that has not been paid cannot be refunded."
+    produces OrderRefunded
+      for orderId
+      amount = OrderState.amountDue
+      reason = reason
+
+  event OrderRefunded
+    description "The fact: the money paid for an order went back to the customer."
+    amount Money
+    reason String
+
+  specification RefundingAPaidOrder
+    description "Scenario E (command side): given an order has been paid and not refunded, when a refund is issued, then OrderRefunded is recorded for what was paid."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    when RefundOrder
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      reason = "Arrived damaged"
+    then OrderRefunded
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+      reason = "Arrived damaged"
+
+  specification RefusingAnUnpaidRefund
+    description "An order that has not been paid cannot be refunded."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    when RefundOrder
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      reason = "Arrived damaged"
+    then error "An order that has not been paid cannot be refunded."
+
+  specification RefusingASecondRefund
+    description "A refunded order is closed: the decision view removes it, so there is nothing left to refund."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    given OrderRefunded
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+      reason = "Arrived damaged"
+    when RefundOrder
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      reason = "Again"
+    then error

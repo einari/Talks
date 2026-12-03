@@ -1,0 +1,24 @@
+// The shell every screen renders inside: a top bar, a navigation list and the content.
+// Each feature adds the one link it owns with 'contribute to Navigation'.
+
+layout AppShell
+  category Shell
+  topbar
+  navigation
+  outlet Navigation of navigation in navigation
+  content
+
+  arrangement flow
+    column
+      topbar height 56
+      row
+        navigation width 240
+        content grow
+
+ui profile Desktop
+  target platform web
+  target size regular
+  packages
+    Cratis.Components
+    Cratis.Blueprint.Default
+  root template AppShell

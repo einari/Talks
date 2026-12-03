@@ -1,0 +1,200 @@
+slice StateView OrderDetails
+  description "Declarative projection: what is the state of this order? Rebuilt from its facts whenever the projection changes."
+
+  readmodel OrderReadModel
+    id OrderId key
+    customerId CustomerId
+    lines OrderLine[]
+    subtotal Money
+    discount Money
+    total Money
+    amountPaid Money
+    amountRefunded Money
+    status OrderStatus
+    financialStatus FinancialStatus
+    placedAt DateTime
+    trackingNumber String optional
+    shippedAt DateTime optional
+    customerNotified Bool
+
+  projection OrderReadModelProjection => OrderReadModel
+    no automap
+    from OrderPlaced
+      id = $eventSourceId
+      customerId = customerId
+      lines = lines
+      subtotal = total
+      total = total
+      discount = 0
+      amountPaid = 0
+      amountRefunded = 0
+      status = "placed"
+      financialStatus = "unpaid"
+      placedAt = $eventContext.occurred
+      customerNotified = false
+    from DiscountApplied
+      discount = amount
+      subtract total by amount
+    from PaymentReceived
+      add amountPaid by amount
+      status = "paid"
+      financialStatus = "paid"
+    from OrderShipped
+      trackingNumber = trackingNumber
+      shippedAt = $eventContext.occurred
+      status = "shipped"
+    from ShipmentNoticeSent
+      customerNotified = true
+    from OrderRefunded
+      add amountRefunded by amount
+      status = "refunded"
+      financialStatus = "refunded"
+
+  specification PlacingAnOrder
+    description "Scenario A (read side): OrderPlaced creates the read model with the status Placed."
+    given clock "2026-12-03T09:00:00Z"
+    when append AdaPlacesAnOrder
+    then readmodel OrderReadModel
+      id = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001"
+      subtotal = 114
+      total = 114
+      discount = 0
+      status = placed
+      financialStatus = unpaid
+
+  specification ApplyingADiscount
+    description "Scenario B (read side): the discount is reflected and the total is reduced by it."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    when append DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    then readmodel OrderReadModel
+      id = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      subtotal = 114
+      discount = 11.4
+      total = 102.6
+
+  specification ReceivingPayment
+    description "Scenario C (read side): the payment is reflected and the order is Paid."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    when append PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    then readmodel OrderReadModel
+      id = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amountPaid = 102.6
+      status = paid
+      financialStatus = paid
+
+  specification ShippingAnOrder
+    description "Scenario D (read side): the shipment is reflected."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    when append OrderShipped
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"
+    then readmodel OrderReadModel
+      id = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      status = shipped
+      trackingNumber = "TRK-0001"
+
+  specification RefundingAnOrder
+    description "Scenario E (read side): the refund is reflected and the financial status is Refunded."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    when append OrderRefunded
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+      reason = "Arrived damaged"
+    then readmodel OrderReadModel
+      id = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amountRefunded = 102.6
+      status = refunded
+      financialStatus = refunded
+
+  specification RebuildingFromTheFullHistory
+    description "Scenario F: the read model is a pure fold of the facts. Given the complete history, the projection yields the expected state; nothing in it is ever written back to an event."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    given OrderShipped
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"
+    when append OrderRefunded
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+      reason = "Arrived damaged"
+    then readmodel OrderReadModel
+      id = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      subtotal = 114
+      discount = 11.4
+      total = 102.6
+      amountPaid = 102.6
+      amountRefunded = 102.6
+      status = refunded
+      financialStatus = refunded
+      trackingNumber = "TRK-0001"
+
+  query OrderById => OrderReadModel optional
+    by id OrderId
+
+  query AllOrders => OrderReadModel[]
+
+  // One screen: the orders, and what can be done to the selected one. Select a row, then use an action; the command's
+  // form opens, and the command still decides whether it is allowed.
+  screen Orders
+    title "Orders"
+    data OrderReadModel[] via query AllOrders
+    action PlaceOrder for screen
+      label "Place order"
+    action ApplyDiscount for item
+      label "Apply discount"
+      with orderId from item.id
+    action ReceivePayment for item
+      label "Receive payment"
+      with orderId from item.id
+    action ShipOrder for item
+      label "Ship"
+      with orderId from item.id
+    action RefundOrder for item
+      label "Refund"
+      with orderId from item.id
+    table OrderReadModel
+      column status label "Status"
+      column financialStatus label "Payment"
+      column subtotal label "Subtotal"
+      column discount label "Discount"
+      column total label "Total"
+      column amountPaid label "Paid"
+      column amountRefunded label "Refunded"
+      column trackingNumber label "Tracking"
+      column customerNotified label "Customer told"
+      column placedAt label "Placed"

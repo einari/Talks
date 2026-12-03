@@ -1,0 +1,5 @@
+// A nested feature: Orders.play imports this file inside 'feature Orders'.
+feature Payments
+  description "Money in and money back: receiving the outstanding amount, refunding what was paid"
+
+  import "*.play"

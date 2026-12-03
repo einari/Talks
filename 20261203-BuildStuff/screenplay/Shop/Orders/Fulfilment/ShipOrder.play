@@ -1,0 +1,47 @@
+slice StateChange ShipOrder
+
+  command ShipOrder
+    description "The intent: ship a paid order."
+    orderId OrderId identifier
+    trackingNumber String
+    reads OrderState by orderId
+    validate
+      trackingNumber not empty message "A tracking number is required."
+      require OrderState.status != placed
+        message "An order must be paid before it is shipped."
+      require OrderState.status != shipped
+        message "The order has already been shipped."
+    produces OrderShipped
+      for orderId
+      trackingNumber = trackingNumber
+
+  event OrderShipped
+    description "The fact: the order left the warehouse."
+    trackingNumber String
+
+  specification ShippingAPaidOrder
+    description "Scenario D (command side): given an order has been paid, when the order is shipped, then OrderShipped is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    when ShipOrder
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"
+    then OrderShipped
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"
+
+  specification RefusingAnUnpaidOrder
+    description "An order that has not been paid cannot ship."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    when ShipOrder
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"
+    then error "An order must be paid before it is shipped."

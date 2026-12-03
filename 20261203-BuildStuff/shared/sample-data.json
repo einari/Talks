@@ -1,0 +1,38 @@
+{
+  "$comment": "The one story every implementation tells. Each language's Sample module/object/package mirrors these values, and every Given/When/Then scenario asserts against them.",
+  "customer": { "id": "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001", "name": "Ada" },
+  "order": { "id": "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101" },
+  "lines": [
+    { "productId": "KB-100", "productName": "Mechanical keyboard", "quantity": 1, "unitPrice": 89.00, "lineTotal": 89.00 },
+    { "productId": "CB-200", "productName": "USB-C cable", "quantity": 2, "unitPrice": 12.50, "lineTotal": 25.00 }
+  ],
+  "smallOrderLines": [
+    { "productId": "ST-300", "productName": "Sticker", "quantity": 1, "unitPrice": 4.00, "lineTotal": 4.00 }
+  ],
+  "discountPolicy": { "eligibleFrom": 100, "percentage": 10, "note": "The rule that changes over time. Events store the outcome, not the rule." },
+  "trackingNumber": "TRK-0001",
+  "refundReason": "Arrived damaged",
+  "facts": [
+    { "event": "OrderPlaced",     "payload": { "customerId": "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001", "total": 114.00 } },
+    { "event": "DiscountApplied", "payload": { "percentage": 10, "amount": 11.40 } },
+    { "event": "PaymentReceived", "payload": { "amount": 102.60 } },
+    { "event": "OrderShipped",    "payload": { "trackingNumber": "TRK-0001" } },
+    { "event": "OrderRefunded",   "payload": { "amount": 102.60, "reason": "Arrived damaged" } }
+  ],
+  "expected": {
+    "A_placed":     { "status": "Placed",   "financialStatus": "Unpaid",   "subtotal": 114.00, "discount": 0,     "total": 114.00, "amountPaid": 0,      "amountRefunded": 0 },
+    "B_discounted": { "status": "Placed",   "financialStatus": "Unpaid",   "subtotal": 114.00, "discount": 11.40, "total": 102.60, "amountPaid": 0,      "amountRefunded": 0 },
+    "C_paid":       { "status": "Paid",     "financialStatus": "Paid",     "subtotal": 114.00, "discount": 11.40, "total": 102.60, "amountPaid": 102.60, "amountRefunded": 0 },
+    "D_shipped":    { "status": "Shipped",  "financialStatus": "Paid",     "total": 102.60, "amountPaid": 102.60, "trackingNumber": "TRK-0001" },
+    "E_refunded":   { "status": "Refunded", "financialStatus": "Refunded", "total": 102.60, "amountPaid": 102.60, "amountRefunded": 102.60 },
+    "F_rebuilt":    { "status": "Refunded", "financialStatus": "Refunded", "subtotal": 114.00, "discount": 11.40, "total": 102.60, "amountPaid": 102.60, "amountRefunded": 102.60, "trackingNumber": "TRK-0001", "eventsInHistory": 5 }
+  },
+  "refusals": [
+    { "command": "PlaceOrder",     "when": "no lines",                        "message": "An order needs at least one item." },
+    { "command": "ApplyDiscount",  "when": "subtotal below 100",              "message": "Orders below 100 are not eligible for a discount." },
+    { "command": "ApplyDiscount",  "when": "already discounted",              "message": "The order already has a discount." },
+    { "command": "ReceivePayment", "when": "amount is the undiscounted total", "message": "Payment must be exactly the outstanding amount, 102.60." },
+    { "command": "ShipOrder",      "when": "order not paid",                  "message": "An order must be paid before it is shipped." },
+    { "command": "RefundOrder",    "when": "order already refunded",          "message": "The order has already been refunded." }
+  ]
+}

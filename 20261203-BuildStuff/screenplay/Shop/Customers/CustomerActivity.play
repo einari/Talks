@@ -1,0 +1,22 @@
+slice StateView CustomerActivity
+  description "A different view of the same facts: one row per customer instead of one per order. The projection re-keys OrderPlaced by the customer."
+
+  readmodel CustomerActivity
+    id CustomerId key
+    ordersPlaced Int
+    totalOrdered Money
+    lastOrderAt DateTime
+
+  projection CustomerActivityProjection => CustomerActivity
+    no automap
+    from OrderPlaced
+      key customerId
+      id = customerId
+      increment ordersPlaced
+      add totalOrdered by total
+      lastOrderAt = $eventContext.occurred
+
+  query ActivityForCustomer => CustomerActivity optional
+    by id CustomerId
+
+  query AllCustomers => CustomerActivity[]

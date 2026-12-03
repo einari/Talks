@@ -1,0 +1,36 @@
+// What the whole application shares: the values and shapes every slice speaks in.
+
+concept OrderId : Uuid
+concept CustomerId : Uuid
+concept ProductId : String
+concept Quantity : Int
+  validate
+    min 1 message "Quantity must be at least one."
+concept Money : Decimal
+  validate
+    decimals <= 2
+concept UnitPrice : Decimal
+  validate
+    > 0 message "Unit price must be greater than zero."
+    decimals <= 2
+
+concept OrderStatus : Enum
+  notPlaced = 0
+  placed = 1
+  paid = 2
+  shipped = 3
+  refunded = 4
+
+concept FinancialStatus : Enum
+  unpaid = 0
+  paid = 1
+  refunded = 2
+
+type OrderLine
+  productId ProductId
+  productName String
+  quantity Quantity
+  unitPrice UnitPrice
+
+// The sample data every language implementation shares (see /shared/sample-data.json).
+// Ada orders a keyboard and two cables: 89.00 + 2 x 12.50 = 114.00. The 10% discount is 11.40, so 102.60 is due.

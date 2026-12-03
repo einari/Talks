@@ -1,0 +1,14 @@
+// Placed in module Shop by Shop.play, so this file's top level is the module body.
+feature Orders
+  description "An order's life: placed, discounted, paid, shipped, refunded"
+
+  contribute to Navigation
+    navigate to Orders
+    label "Orders"
+    order 1
+
+  // The features in the order the story happens; the views come last.
+  import "Placing/Placing.play"
+  import "Payments/Payments.play"
+  import "Fulfilment/Fulfilment.play"
+  import "Overview/Overview.play"

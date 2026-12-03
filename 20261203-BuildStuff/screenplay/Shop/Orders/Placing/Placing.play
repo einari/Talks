@@ -1,0 +1,5 @@
+// A nested feature: Orders.play imports this file inside 'feature Orders'.
+feature Placing
+  description "A customer places an order, and may be given a discount while it is still unpaid"
+
+  import "*.play"

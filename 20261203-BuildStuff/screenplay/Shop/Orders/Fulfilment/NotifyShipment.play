@@ -1,0 +1,41 @@
+slice Automation NotifyShipment
+  description "An effect that follows a fact. Projections can be rebuilt as often as we like, so they never send email; a reaction acts, once. Here the effect is itself a fact: the customer has been told."
+
+  command SendShipmentNotice
+    description "Tell the customer their order is on its way. Asked for by the reaction below; it decides and records."
+    orderId OrderId identifier
+    trackingNumber String
+    produces ShipmentNoticeSent
+      for orderId
+      trackingNumber = trackingNumber
+
+  event ShipmentNoticeSent
+    description "The customer was told their order is on its way"
+    trackingNumber String
+
+  reaction ShipmentNotice
+    description "When an order ships, ask for the customer to be told. The notice lands on the order's own timeline."
+    when OrderShipped
+      trackingNumber
+      invokes SendShipmentNotice
+        orderId = $eventSourceId
+        trackingNumber = trackingNumber
+
+  specification TellingTheCustomerWhenAnOrderShips
+    description "A shipment is a fact; the reaction follows it by asking for the customer to be told, with the same tracking number."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    given PaymentReceived
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 102.6
+    given OrderShipped
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"
+    when redelivered OrderShipped to ShipmentNotice
+    then ShipmentNoticeSent
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      trackingNumber = "TRK-0001"

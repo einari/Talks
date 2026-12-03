@@ -1,0 +1,28 @@
+// Facts reused by specifications in several slices. An example is a named event with its data.
+
+example AdaPlacesAnOrder : OrderPlaced
+  for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+  customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001"
+  lines
+    item
+      productId = "KB-100"
+      productName = "Mechanical keyboard"
+      quantity = 1
+      unitPrice = 89
+    item
+      productId = "CB-200"
+      productName = "USB-C cable"
+      quantity = 2
+      unitPrice = 12.5
+  total = 114
+
+example AdaPlacesASmallOrder : OrderPlaced
+  for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+  customerId = "0b9f3f7a-5d51-4a1e-9e2b-7a7d3b1c0001"
+  lines
+    item
+      productId = "ST-300"
+      productName = "Sticker"
+      quantity = 1
+      unitPrice = 4
+  total = 4

@@ -1,0 +1,7 @@
+// A nested feature: Orders.play imports this file inside 'feature Orders'.
+feature Fulfilment
+  description "Getting a paid order to the customer, and telling them it is on its way"
+
+  // The reaction follows the fact, so the slice that produces it is drawn first.
+  import "ShipOrder.play"
+  import "NotifyShipment.play"

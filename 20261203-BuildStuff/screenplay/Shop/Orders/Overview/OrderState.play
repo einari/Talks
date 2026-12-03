@@ -1,0 +1,27 @@
+slice StateView OrderState
+  description "What the decisions need to know about an order. Passive: nothing is stored, the order's own history is replayed whenever a command reads it, and the append is guarded against anything recorded in between. A refunded order is closed: the view removes it, so a later command finds no order to decide on."
+
+  readmodel OrderState
+    passive
+    id OrderId key
+    status OrderStatus
+    subtotal Money
+    hasDiscount Bool
+    amountDue Money
+
+  projection OrderStateProjection => OrderState
+    no automap
+    from OrderPlaced
+      id = $eventSourceId
+      status = "placed"
+      subtotal = total
+      amountDue = total
+      hasDiscount = false
+    from DiscountApplied
+      hasDiscount = true
+      subtract amountDue by amount
+    from PaymentReceived
+      status = "paid"
+    from OrderShipped
+      status = "shipped"
+    remove with OrderRefunded

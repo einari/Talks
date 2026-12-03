@@ -1,0 +1,61 @@
+slice StateChange ApplyDiscount
+  description "Give an order its discount. The rule changes over time: today 10% from 100; old orders keep what they were granted because the event stores the outcome."
+
+  command ApplyDiscount
+    description "The intent: give this order its discount."
+    orderId OrderId identifier
+    amount Money
+    reads OrderState by orderId
+    validate
+      require OrderState.status == placed
+        message "Only an order that has not been paid can be discounted."
+      require OrderState.hasDiscount == false
+        message "The order already has a discount."
+      require OrderState.subtotal >= 100
+        message "Orders below 100 are not eligible for a discount."
+    // The rule that changes over time lives here (today: 10%, from 100), and only the outcome is stored in the event.
+    // Mappings copy values, they do not calculate, so the caller supplies the amount (10% of the subtotal).
+    // The other implementations compute it in the handler.
+    produces DiscountApplied
+      for orderId
+      percentage = 10
+      amount = amount
+
+  event DiscountApplied
+    description "The fact: a discount was granted. It records the decision (percentage and amount), not the rule that produced it."
+    percentage Decimal
+    amount Money
+
+  specification ApplyingADiscount
+    description "Scenario B (command side): given a placed order that is eligible, when the discount is applied, then DiscountApplied is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    when ApplyDiscount
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 11.4
+    then DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+
+  specification RefusingADiscountBelowTheThreshold
+    description "An order below the threshold is refused, and no fact is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesASmallOrder
+    when ApplyDiscount
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 0.4
+    then error "Orders below 100 are not eligible for a discount."
+
+  specification RefusingASecondDiscount
+    description "History decides: an order that already has a discount is refused."
+    given clock "2026-12-03T09:00:00Z"
+    given AdaPlacesAnOrder
+    given DiscountApplied
+      for "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      percentage = 10
+      amount = 11.4
+    when ApplyDiscount
+      orderId = "6f1f4a3e-0c0d-4c6a-9a41-3b6a1a0e0101"
+      amount = 0.4
+    then error "The order already has a discount."
