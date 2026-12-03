@@ -3,11 +3,11 @@
 
 using Shop.Orders;
 
-namespace Shop.Carts.AddItemToCart;
+namespace Shop.CartsFinished.AddItemToCart;
 
 [EventType]
 public record ItemAddedToCart(Sku Sku, Quantity Quantity);
-    
+
 [Command]
 public record AddItemToCart(CartId CartId, Sku Sku, Quantity Quantity)
 {

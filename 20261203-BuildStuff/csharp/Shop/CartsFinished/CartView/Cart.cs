@@ -2,12 +2,12 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using Cratis.Chronicle.Keys;
-using Shop.Carts.AddItemToCart;
-using Shop.Carts.ChangeItemQuantity;
-using Shop.Carts.RemoveItemFromCart;
+using Shop.CartsFinished.AddItemToCart;
+using Shop.CartsFinished.ChangeItemQuantity;
+using Shop.CartsFinished.RemoveItemFromCart;
 using Shop.Orders;
 
-namespace Shop.Carts.CartView;
+namespace Shop.CartsFinished.CartView;
 
 [ReadModel]
 [FromEvent<ItemAddedToCart>]

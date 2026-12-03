@@ -3,7 +3,7 @@
 
 using Shop.Orders;
 
-namespace Shop.Carts.ChangeItemQuantity;
+namespace Shop.CartsFinished.ChangeItemQuantity;
 
 [EventType]
 public record ItemQuantityChanged(Sku Sku, Quantity Quantity);
