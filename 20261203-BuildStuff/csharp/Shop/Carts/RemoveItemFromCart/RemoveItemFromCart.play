@@ -1,0 +1,23 @@
+slice StateChange RemoveItemFromCart
+  description "A shopper takes an item out of the cart."
+
+  command RemoveItemFromCart
+    cartId CartId identifier
+    sku Sku
+    produces ItemRemovedFromCart
+      for cartId
+      sku = sku
+
+  event ItemRemovedFromCart
+    description "The fact: an item was removed from the cart."
+    sku Sku
+
+  specification RemovingAnItem
+    description "When an item is removed, then ItemRemovedFromCart is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    when RemoveItemFromCart
+      cartId = "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "123"
+    then ItemRemovedFromCart
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "123"

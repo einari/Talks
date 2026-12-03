@@ -1,0 +1,6 @@
+concept CartId : Uuid
+concept Sku : String
+
+type CartItem
+  sku Sku
+  quantity Quantity

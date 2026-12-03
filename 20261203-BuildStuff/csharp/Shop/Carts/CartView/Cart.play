@@ -1,0 +1,44 @@
+slice StateView CartView
+  description "What is in this cart right now? One item per SKU, kept in step with the facts."
+
+  readmodel Cart
+    id CartId key
+    items CartItem[]
+
+  projection CartProjection => Cart
+    no automap
+    from ItemAddedToCart
+      id = $eventSourceId
+    children items identified by sku
+      from ItemAddedToCart key sku
+        parent $eventSourceId
+        sku = sku
+        quantity = quantity
+      from ItemQuantityChanged key sku
+        parent $eventSourceId
+        quantity = quantity
+      remove with ItemRemovedFromCart key sku
+
+  query CartById => Cart optional
+    by id CartId
+
+  specification TheStoryOfACart
+    description "Two items are added, one changes quantity, one is removed: only the second remains, with quantity two."
+    given clock "2026-12-03T09:00:00Z"
+    given ItemAddedToCart
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "123"
+      quantity = 1
+    given ItemAddedToCart
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "456"
+      quantity = 1
+    given ItemQuantityChanged
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "456"
+      quantity = 2
+    when append ItemRemovedFromCart
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "123"
+    then readmodel Cart
+      id = "c0a7f3e1-0000-4000-8000-000000000001"

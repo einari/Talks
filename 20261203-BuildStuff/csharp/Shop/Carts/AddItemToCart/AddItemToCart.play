@@ -1,0 +1,30 @@
+slice StateChange AddItemToCart
+  description "A shopper puts an item in the cart. The cart id is the event source: every fact about one cart lives on its own timeline."
+
+  command AddItemToCart
+    cartId CartId identifier
+    sku Sku
+    quantity Quantity
+    validate
+      sku not empty message "A SKU is required."
+    produces ItemAddedToCart
+      for cartId
+      sku = sku
+      quantity = quantity
+
+  event ItemAddedToCart
+    description "The fact: an item was added to the cart."
+    sku Sku
+    quantity Quantity
+
+  specification AddingAnItem
+    description "Given an empty cart, when an item is added, then ItemAddedToCart is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    when AddItemToCart
+      cartId = "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "123"
+      quantity = 1
+    then ItemAddedToCart
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "123"
+      quantity = 1

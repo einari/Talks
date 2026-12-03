@@ -1,0 +1,15 @@
+<Project>
+    <!-- Keep the shared analyzer setup from ../Directory.Build.props. -->
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+    <!--
+        Carts is the finished sample for live coding: it is kept out of the build so the module can be written from scratch on stage.
+        Remove (or set to false) this property to build the finished sample.
+    -->
+    <PropertyGroup>
+        <ExcludeFinishedCartsSample Condition="'$(ExcludeFinishedCartsSample)' == ''">true</ExcludeFinishedCartsSample>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(ExcludeFinishedCartsSample)' == 'true'">
+        <DefaultItemExcludes>$(DefaultItemExcludes);Carts/**</DefaultItemExcludes>
+    </PropertyGroup>
+</Project>

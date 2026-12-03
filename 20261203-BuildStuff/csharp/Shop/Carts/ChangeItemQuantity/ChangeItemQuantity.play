@@ -1,0 +1,28 @@
+slice StateChange ChangeItemQuantity
+  description "A shopper changes how many of an item they want."
+
+  command ChangeItemQuantity
+    cartId CartId identifier
+    sku Sku
+    quantity Quantity
+    produces ItemQuantityChanged
+      for cartId
+      sku = sku
+      quantity = quantity
+
+  event ItemQuantityChanged
+    description "The fact: the quantity of an item in the cart changed."
+    sku Sku
+    quantity Quantity
+
+  specification ChangingTheQuantity
+    description "When the quantity of an item is changed, then ItemQuantityChanged is recorded."
+    given clock "2026-12-03T09:00:00Z"
+    when ChangeItemQuantity
+      cartId = "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "456"
+      quantity = 2
+    then ItemQuantityChanged
+      for "c0a7f3e1-0000-4000-8000-000000000001"
+      sku = "456"
+      quantity = 2

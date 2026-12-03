@@ -1,0 +1,10 @@
+// The Carts module: the finished live-coding sample, side by side with its C#.
+// Placed in module Shop by Shop.play; every slice folder holds its .cs and its .play together.
+feature Carts
+  description "A shopper fills a cart: items are added, their quantity changed, and they are removed again"
+
+  import "concepts.play"
+  import "AddItemToCart/AddItemToCart.play"
+  import "ChangeItemQuantity/ChangeItemQuantity.play"
+  import "RemoveItemFromCart/RemoveItemFromCart.play"
+  import "CartView/Cart.play"
