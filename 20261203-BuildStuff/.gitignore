@@ -27,6 +27,9 @@ wwwroot/
 .yarn/*
 !.yarn/releases
 
+# rendered from the Screenplay by scripts/render-cratis.sh and scripts/render-axon.sh
+screenplay/Generated/
+
 # local-only
 .env
 *.log
