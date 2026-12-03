@@ -23,7 +23,7 @@ public partial class DemoCartSeeder(IEventLog eventLog, IConfiguration configura
 
         foreach (var fact in facts)
         {
-            var result = await eventLog.Append(fact.CartId, fact.Event, occurred: fact.Occurred).ConfigureAwait(false);
+            var result = await eventLog.Append(fact.CartId, fact.Event, correlationId: fact.CorrelationId, occurred: fact.Occurred).ConfigureAwait(false);
             if (!result.IsSuccess)
             {
                 LogCouldNotAppend(logger, fact.Event.GetType().Name, string.Join("; ", result.Errors));

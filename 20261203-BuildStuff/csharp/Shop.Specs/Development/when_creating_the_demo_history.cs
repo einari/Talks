@@ -31,6 +31,8 @@ public class when_creating_the_demo_history : Specification
             return order.Select(f => f.Event).OfType<PaymentReceived>().All(p => p.Amount.Value == placed.Total.Value - discount);
         }).ShouldBeTrue();
 
+    [Fact] void should_give_every_fact_its_own_correlation_id() => _facts.Select(f => f.CorrelationId).Distinct().Count().ShouldEqual(_facts.Count);
+
     [Fact] void should_be_the_same_every_time() => DemoHistory.Create(_now).Count.ShouldEqual(_facts.Count);
 
     [Fact] void should_leave_some_orders_in_flight() =>

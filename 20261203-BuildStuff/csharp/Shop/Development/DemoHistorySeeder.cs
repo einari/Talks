@@ -24,7 +24,7 @@ public partial class DemoHistorySeeder(IEventLog eventLog, IConfiguration config
 
         foreach (var fact in facts)
         {
-            var result = await eventLog.Append(fact.OrderId, fact.Event, occurred: fact.Occurred).ConfigureAwait(false);
+            var result = await eventLog.Append(fact.OrderId, fact.Event, correlationId: fact.CorrelationId, occurred: fact.Occurred).ConfigureAwait(false);
             if (!result.IsSuccess)
             {
                 LogCouldNotAppend(logger, fact.Event.GetType().Name, fact.OrderId.Value, string.Join("; ", result.Errors));

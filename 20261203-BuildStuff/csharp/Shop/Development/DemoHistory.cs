@@ -11,7 +11,7 @@ using Shop.Orders.ShipOrder;
 
 namespace Shop.Development;
 
-public record HistoricFact(OrderId OrderId, DateTimeOffset Occurred, object Event);
+public record HistoricFact(OrderId OrderId, DateTimeOffset Occurred, object Event, Guid CorrelationId = default);
 
 public static class DemoHistory
 {
@@ -96,7 +96,15 @@ public static class DemoHistory
             }
         }
 
-        return [.. facts.OrderBy(fact => fact.Occurred)];
+        // Every fact is its own piece of work, so each gets its own correlation id (deterministic, so the history is the same every time).
+        return [.. facts.OrderBy(fact => fact.Occurred).Select((fact, index) => fact with { CorrelationId = DeterministicGuid(7_000_000 + index) })];
+    }
+
+    internal static Guid DeterministicGuid(int seed)
+    {
+        var bytes = new byte[16];
+        new Random(seed).NextBytes(bytes);
+        return new Guid(bytes);
     }
 
     private static OrderLine Line(int product, int quantity)
@@ -115,12 +123,5 @@ public static class DemoHistory
 
         at = candidate;
         return true;
-    }
-
-    private static Guid DeterministicGuid(int seed)
-    {
-        var bytes = new byte[16];
-        new Random(seed).NextBytes(bytes);
-        return new Guid(bytes);
     }
 }
